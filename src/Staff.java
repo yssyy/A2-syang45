@@ -37,6 +37,22 @@ public class Staff extends Person {
         return role;
     }
 
+    /**
+     * Inspects any Inspectable item, showing it is closed while being checked.
+     *
+     * @param item    the item to inspect (such as a Ride or Toilet)
+     * @param outcome the inspection result
+     */
+    public void performInspection(Inspectable item, String outcome) {
+        if (item == null) {
+            throw new IllegalArgumentException("Cannot inspect a null item.");
+        }
+        System.out.println("Staff " + getName() + " started inspecting...");
+        item.startInspection();
+        System.out.println("During inspection -> " + item.getInspectionStatus());
+        item.completeInspection(outcome);
+    }
+
     @Override
     public String toString() {
         return "Staff [" + super.toString() + ", Role: " + role + "]";
